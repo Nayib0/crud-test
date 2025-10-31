@@ -12,7 +12,7 @@ export default function Login() {
   };
   return (
     <section
-      className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100 bg-cover bg-center"
+      className="min-h-screen flex items-center justify-center .bg-gradient-to-br from-blue-50 to-blue-100 bg-cover bg-center"
       style={{
         backgroundImage:
           "url('https://img.freepik.com/foto-gratis/fondo-negro-abstracto-cuadricula-digital_53876-97647.jpg?semt=ais_hybrid&w=740&q=80')",

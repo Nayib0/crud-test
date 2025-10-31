@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "@/app/components/Navbar";
-import Footer from "@/app/components/Footer";
-
+import Navbarfooter from "@/Navbar-footer" 
 
 export const metadata: Metadata = {
   title: "Nayo's",
@@ -17,9 +15,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-gray-50 text-gray-800 flex flex-col min-h-screen">
-        <Navbar/>
-        <main className="flex-grow container mx-auto px-4 py-6"> {children} </main>
-        <Footer/>
+        <Navbarfooter>{children}</Navbarfooter>
       </body>
     </html>
   );
