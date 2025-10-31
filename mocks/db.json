@@ -1,0 +1,23 @@
+{
+  "contacts": [
+    {
+      "id": 1,
+      "name": "María Pérez",
+      "email": "maria@example.com",
+      "phone": "+57 300 1234567",
+      "company": "Acme",
+      "notes": "Cliente desde 2022"
+    },
+    {
+      "id": 2,
+      "name": "Juan Gomez",
+      "email": "juan@example.com",
+      "phone": "+57 310 9876543",
+      "company": "Beta S.A.",
+      "notes": ""
+    }
+  ],
+  "users": [
+    { "id": 1, "username": "admin", "password": "admin" }
+  ]
+}
