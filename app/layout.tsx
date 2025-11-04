@@ -4,7 +4,7 @@ import Navbarfooter from "@/Navbar-footer"
 
 export const metadata: Metadata = {
   title: "Nayo's",
-  description: "Agenda de contactos",
+  description: "Agenda de contactos"
 };
 
 export default function RootLayout({

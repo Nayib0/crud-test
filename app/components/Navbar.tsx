@@ -8,7 +8,7 @@ export default function Navbar() {
 
   const links = [
     { href: "/", label: "Inicio" },
-    { href: "/contacts", label: "Contactos" },
+    { href: "dashboard/contacts", label: "Contactos" },
   ];
 
   return (

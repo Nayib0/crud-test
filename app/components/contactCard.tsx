@@ -1,6 +1,6 @@
 import { FaUserAlt, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
 
-interface ContactCardProps {
+interface Contacts {
   contact: {
     id: number;
     name: string;
@@ -9,7 +9,7 @@ interface ContactCardProps {
   };
 }
 
-export function ContactCard({ contact }: ContactCardProps) {
+export function ContactCard({ contact }: Contacts) {
   return (
     <div className="bg-white shadow-md rounded-lg p-6 hover:shadow-lg transition">
       <div className="flex items-center mb-4">

@@ -13,25 +13,24 @@ export default function AuthGuard({ children }: Props) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const user = getUser();
+    const user = getUser()
 
     if (!user) {
     
-      router.replace("/login");
     } else {
       
      setTimeout(()=> setIsLoading(false), 0)
     }
-  }, [router]);
+  }, [router])
 
-  if (isLoading) {
+  if (!isLoading) {
     
     return (
       <div className="flex items-center justify-center h-screen">
         <p className="text-gray-600 text-lg">Checking authentication...</p>
       </div>
-    );
+    )
   }
 
-  return <>{children}</>;
+  return <>{children}</>
 }

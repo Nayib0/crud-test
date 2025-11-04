@@ -1,35 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { FaUser, FaBox, FaSignOutAlt } from "react-icons/fa";
+import { useEffect, useState } from "react"
+import { useRouter } from "next/navigation"
+import { FaUser, FaBox, FaSignOutAlt } from "react-icons/fa"
 
 export default function DashboardPage() {
   const router = useRouter();
-  const [user, setUser] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState<string | null>(null)
+  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     
-    const token = localStorage.getItem("token");
-    const username = localStorage.getItem("username");
+    const token = localStorage.getItem("token")
+    const username = localStorage.getItem("username")
 
     if (!token) {
-      router.push("/login");
+      router.push("/login")
     } else {
-      setTimeout(()=>setUser(username || "Usuario"));
-      setTimeout(()=> setIsLoading(false));
+      setTimeout(()=>setUser(username || "Usuario"))
+      setTimeout(()=> setIsLoading(false))
     }
-  }, [router]);
+  }, [router])
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("username");
-    router.push("/login");
+    localStorage.removeItem("token")
+    localStorage.removeItem("username")
+    router.push("/login")
   };
 
   if (isLoading) {
-    return <p className="text-center mt-10">Loading...</p>;
+    return <p className="text-center mt-10">Loading...</p>
   }
 
   return (
@@ -44,7 +44,7 @@ export default function DashboardPage() {
             onClick={handleLogout}
             className="flex items-center gap-2 bg-red-500 text-white px-4 py-2 rounded-md hover:bg-red-600 transition"
           >
-            <FaSignOutAlt /> Cerrar sesión
+            <FaSignOutAlt /> Close sesion
           </button>
         </div>
 
@@ -53,13 +53,13 @@ export default function DashboardPage() {
           <div className="bg-white p-6 rounded-xl shadow hover:shadow-md transition">
             <FaUser className="text-4xl text-blue-500 mb-2" />
             <h2 className="text-xl font-semibold">Usuarios</h2>
-            <p className="text-gray-600">Registered user management</p>
+            <p className="text-gray-600">Registered user management.</p>
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow hover:shadow-md transition">
             <FaBox className="text-4xl text-green-500 mb-2" />
             <h2 className="text-xl font-semibold">Products</h2>
-            <p className="text-gray-600">Inventory management</p>
+            <p className="text-gray-600">Inventory management.</p>
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow hover:shadow-md transition">
@@ -70,5 +70,5 @@ export default function DashboardPage() {
         </div>
       </div>
     </div>
-  );
+  )
 }

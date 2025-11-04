@@ -1,40 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import axios from "axios";
-import AuthGuard from "@/app/components/authGuard";
-import { ContactCard } from "@/app/components/contactCard";
+import { useEffect, useState } from "react"
+import axios from "axios"
+import AuthGuard from "@/app/components/authGuard"
+import { ContactCard } from "@/app/components/contactCard"
 
-const API_URL = "http://localhost:4000/contacts";
+const API_URL = "http://localhost:4000/contacts"
 
 interface Contact {
-  id: number;
-  name: string;
-  email: string;
-  phone: string;
+  id: number
+  name: string
+  email: string
+  phone: string
 }
 
 
 export default function ContactsPage() {
-  const [contact, setContact] = useState< Contact []>([]);
-  const [loading, setLoading] = useState(true);
+  const [contact, setContact] = useState< Contact []>([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     const fetchContacts = async () => {
       try {
-        const response = await axios.get(API_URL);
-        setContact(response.data);
+        const response = await axios.get(API_URL)
+        setContact(response.data)
       } catch (error) {
-        console.error("Error loading contacts:", error);
+        console.error("Error loading contacts:", error)
       } finally {
         setLoading(false);
       }
     };
 
-    fetchContacts();
+    fetchContacts()
   }, []);
 
-  if (loading) return <p className="text-center mt-10">Loading contacts...</p>;
+  if (loading) return <p className="text-center mt-10">Loading contacts...</p>
 
   return (
     <AuthGuard>
@@ -50,5 +50,5 @@ export default function ContactsPage() {
         </div>
       </div>
     </AuthGuard>
-  );
+  )
 }
